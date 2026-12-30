@@ -1,7 +1,7 @@
 package se.example.lingonris.claims.security;
 
 import java.nio.charset.StandardCharsets;
-
+import java.time.Clock;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 
@@ -28,7 +28,7 @@ import org.springframework.security.web.SecurityFilterChain;
 class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http, ProblemDetailSecurityHandler errors) throws Exception {
         return http
                 // Stateless API with bearer tokens, no cookies, so CSRF protection is not needed.
                 .csrf(csrf -> csrf.disable())
@@ -39,7 +39,12 @@ class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(server -> server
+                        .authenticationEntryPoint(errors)
+                        .accessDeniedHandler(errors)
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(roleConverter())))
+                .exceptionHandling(handling -> handling
+                        .authenticationEntryPoint(errors)
+                        .accessDeniedHandler(errors))
                 .build();
     }
 
@@ -71,6 +76,11 @@ class SecurityConfig {
         var converter = new JwtAuthenticationConverter();
         converter.setJwtGrantedAuthoritiesConverter(authorities);
         return converter;
+    }
+
+    @Bean
+    Clock clock() {
+        return Clock.systemUTC();
     }
 
 }
