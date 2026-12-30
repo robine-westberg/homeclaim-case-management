@@ -17,3 +17,8 @@ management:
     web:
       exposure:
         include: health
+
+claims:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiry: 60m

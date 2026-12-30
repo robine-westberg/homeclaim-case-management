@@ -1,6 +1,7 @@
 package se.example.lingonris.claims;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +39,12 @@ class ApplicationIT {
 
 	@Test
 	void otherActuatorEndpointsAreNotExposed() {
-		assertThat(mvc.get().uri("/actuator/env")).hasStatus(404);
+		assertThat(mvc.get().uri("/actuator/env").with(jwt())).hasStatus(404);
+	}
+
+	@Test
+	void apiRequiresAuthentication() {
+		assertThat(mvc.get().uri("/api/v1/claims")).hasStatus(401);
 	}
 
 }
