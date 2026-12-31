@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import se.example.lingonris.claims.policy.DamageType;
 import se.example.lingonris.claims.policy.Policy;
 
 @Entity

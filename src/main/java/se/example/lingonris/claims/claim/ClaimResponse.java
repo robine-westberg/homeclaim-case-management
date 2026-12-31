@@ -1,5 +1,7 @@
 package se.example.lingonris.claims.claim;
 
+import se.example.lingonris.claims.policy.DamageType;
+
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
