@@ -27,6 +27,10 @@ class UserAccount {
 
     private String handlerReference;
 
+    Long getCustomerId() {
+        return customerId;
+    }
+
     protected UserAccount() {
     }
 
