@@ -22,3 +22,5 @@ claims:
   jwt:
     secret: ${JWT_SECRET:}
     expiry: 60m
+  demo:
+    password: ${DEMO_PASSWORD:}
