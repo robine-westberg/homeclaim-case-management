@@ -1,0 +1,3 @@
+claims:
+  jwt:
+    secret: test-only-secret-not-used-anywhere-else-0123456789
