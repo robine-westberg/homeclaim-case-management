@@ -35,6 +35,7 @@ Statusar: `RECEIVED`, `UNDER_REVIEW`, `AWAITING_INFO`, `DECIDED_APPROVED`, `DECI
 | `UNDER_REVIEW` | `DECIDED_*` | Beslut med motivering, belopp och beslutsfattare |
 | `DECIDED_APPROVED` / `DECIDED_PARTIAL` | `PAID` | Utbetalning genomförd |
 | `DECIDED_*` | `RECONSIDERATION_REQUESTED` | Kunden begär omprövning inom 3 veckor |
+| `PAID` | `RECONSIDERATION_REQUESTED` | Kunden begär omprövning inom 3 veckor från beslutet |
 | `RECONSIDERATION_REQUESTED` | `UNDER_REVIEW` | Tilldelas en **annan** handläggare än den som beslutade |
 | `DECIDED_REJECTED` / `PAID` | `CLOSED` | Omprövningstiden har gått ut |
 | `RECEIVED`, `UNDER_REVIEW`, `AWAITING_INFO` | `WITHDRAWN` | Kunden drar tillbaka anmälan |
@@ -106,6 +107,10 @@ Utbetalning sker mot en mockad betaltjänst bakom ett gränssnitt (`PaymentGatew
 - Tilldelning, komplettering med frist, schemalagd stängning av ärenden utan svar.
 - Ändringsloggen är append-only och visar vem som gjorde vad.
 
+**M3.5: Webbgränssnitt**
+- React och TypeScript i `frontend/`: logga in, lista ärenden och öppna ett ärende med händelselogg.
+- Tester för de tre vyerna, och ett eget CI-jobb som är grönt.
+
 **M4: Försäkringsdomänen (vecka 2-3)**
 - Avtal, täckningskontroll, beslut med motivering, omprövning av annan handläggare.
 - Utbetalning med idempotens och fyrögonprincip över gränsbeloppet.
@@ -114,7 +119,7 @@ Utbetalning sker mot en mockad betaltjänst bakom ett gränssnitt (`PaymentGatew
 - Integrationstester med Testcontainers för de viktigaste flödena.
 - GDPR-anonymisering och åtkomstlogg.
 - README med arkitekturbild, hur man kör projektet och vad som medvetet lämnats utanför. ADR:er för de större valen.
-- Tillval: RabbitMQ mellan ärendetjänsten och utbetalningen, enkel React-sida.
+- Tillval: RabbitMQ mellan ärendetjänsten och utbetalningen.
 
 ## Fiktiv seed-data (för demo och tester)
 
