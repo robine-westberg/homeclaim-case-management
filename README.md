@@ -1,55 +1,55 @@
 # Lingonris Claims
 
-Ett övningsprojekt: ett REST-API för skadeanmälningar hos det **påhittade** försäkringsbolaget Lingonris Försäkring AB.
-All data är fiktiv och ingen verklig organisation avses. Krav och domän beskrivs i [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
+A practice project: a REST API for home insurance claims at the **fictional** insurer Lingonris Försäkring AB.
+All data is invented and no real organisation is referred to. Requirements and domain are described in [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
-**Status:** milstolpe M2 (säkerhet). Inloggning med JWT, tre roller och läsning av ärenden och avtal.
-Ärendehanteringen kommer i M3.
+**Status:** milestone M2 (security). JWT login, three roles, and read access to claims and policies.
+Claims handling comes in M3.
 
-## Förutsättningar
+## Prerequisites
 
 - JDK 21
-- Docker (för PostgreSQL och för integrationstesterna)
+- Docker (for PostgreSQL and the integration tests)
 
-## Köra lokalt
+## Run locally
 
 ```bash
-cp .env.example .env        # fyll i DB_PASSWORD, JWT_SECRET och DEMO_PASSWORD
+cp .env.example .env        # fill in DB_PASSWORD, JWT_SECRET and DEMO_PASSWORD
 docker compose up -d --wait
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=demo
 ```
 
 - Swagger UI: <http://localhost:8080/swagger-ui/index.html>
-- Hälsokontroll: <http://localhost:8080/actuator/health>
+- Health check: <http://localhost:8080/actuator/health>
 
-Har du flera JDK:er på macOS: `export JAVA_HOME=$(/usr/libexec/java_home -v 21)`.
+If you have several JDKs on macOS: `export JAVA_HOME=$(/usr/libexec/java_home -v 21)`.
 
-### Demoanvändare
+### Demo users
 
-Profilen `demo` lägger in påhittad data i en tom databas. Alla användare har lösenordet i `DEMO_PASSWORD`.
+The `demo` profile adds invented data to an empty database. All users have the password set in `DEMO_PASSWORD`.
 
-| Användare | Roll | Ser |
+| User | Role | Can see |
 |---|---|---|
-| `olle` | Manager | alla ärenden |
-| `astrid`, `ture` | Handläggare | sina tilldelade ärenden |
-| `maja` | Handläggare | inga ärenden |
-| `greta`, `nils`, `siv` | Kund | egna ärenden och avtal |
+| `olle` | Manager | all claims |
+| `astrid`, `ture` | Claims handler | their assigned claims |
+| `maja` | Claims handler | no claims |
+| `greta`, `nils`, `siv` | Customer | their own claims and policies |
 
-Logga in med `POST /api/v1/auth/login`, klicka **Authorize** i Swagger UI och klistra in `accessToken`.
+Log in with `POST /api/v1/auth/login`, click **Authorize** in Swagger UI and paste the `accessToken`.
 
-## Kända brister
+## Known limitations
 
-- Ingen spärr mot upprepade inloggningsförsök.
-- Åtkomst till kunduppgifter loggas inte än.
+- No protection against repeated login attempts.
+- Access to customer data is not logged yet.
 
-## Testa
+## Tests
 
 ```bash
 ./mvnw verify
 ```
 
-Integrationstesterna (`*IT`) startar en egen PostgreSQL med Testcontainers.
+The integration tests (`*IT`) start their own PostgreSQL using Testcontainers.
 
-## Beslut
+## Decisions
 
-De större valen dokumenteras i [docs/decisions](docs/decisions).
+The main design choices are documented in [docs/decisions](docs/decisions).
