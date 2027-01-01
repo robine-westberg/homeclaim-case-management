@@ -4,14 +4,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import se.example.lingonris.claims.policy.DamageType;
 import se.example.lingonris.claims.policy.Policy;
 
@@ -20,6 +13,7 @@ import se.example.lingonris.claims.policy.Policy;
 class Claim {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String diaryNumber;
@@ -45,6 +39,18 @@ class Claim {
     private Instant createdAt;
 
     protected Claim() {
+    }
+
+    Claim(String diaryNumber, Policy policy, DamageType damageType, LocalDate damageDate, String description,
+          BigDecimal claimedAmount, Instant createdAt) {
+        this.diaryNumber = diaryNumber;
+        this.policy = policy;
+        this.damageType = damageType;
+        this.damageDate = damageDate;
+        this.description = description;
+        this.claimedAmount = claimedAmount;
+        this.createdAt = createdAt;
+        this.status = ClaimStatus.RECEIVED;
     }
 
     Long getId() {

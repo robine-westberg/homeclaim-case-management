@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 interface ClaimRepository extends JpaRepository<Claim, Long> {
 
@@ -20,5 +21,8 @@ interface ClaimRepository extends JpaRepository<Claim, Long> {
     Optional<Claim> findByIdAndHandlerId(Long id, Long handlerId);
 
     Optional<Claim> findByIdAndPolicyCustomerId(Long id, Long customerId);
+
+    @Query(value = "SELECT nextval('claim_diary_number_seq')", nativeQuery = true)
+    long nextDiarySequence();
 
 }

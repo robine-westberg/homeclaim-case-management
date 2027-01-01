@@ -54,4 +54,8 @@ class UserAccount {
         return role;
     }
 
+    String getHandlerReference() {
+        return handlerReference;
+    }
+
 }

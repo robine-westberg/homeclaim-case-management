@@ -11,7 +11,7 @@ import se.example.lingonris.claims.security.Role;
 
 @Service
 @Transactional(readOnly = true)
-class PolicyService {
+public class PolicyService {
 
     private final PolicyRepository policies;
 
@@ -37,6 +37,11 @@ class PolicyService {
         if (user.role() != Role.CUSTOMER) {
             throw new AccessDeniedException("Only customers can read policies");
         }
+    }
+
+    public Policy requireOwned(Long policyId, Long customerId) {
+        return policies.findByIdAndCustomerId(policyId, customerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Policy"));
     }
 
 }
